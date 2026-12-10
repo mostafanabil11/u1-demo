@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Check, Play, RotateCcw, Volume2, VolumeX } from "lucide-react";
+import { Check } from "lucide-react";
 import { cairoNow, formatClock, WEEK_ORDER, weekdayName, type Schedule, type Weekday } from "@/lib/hours";
 import { DICTS, type Locale } from "@/lib/i18n";
 import { describeStatus, StatusDot, useLiveStatus } from "./open-now";
@@ -142,50 +142,35 @@ export function Ladies({ locale, heading = true }: { locale: Locale; heading?: b
  * it never jumps back to the empty corridor. Scrolling away pauses it. Visitors
  * who asked for reduced motion get a play button instead of autoplay.
  */
+/**
+ * The ladies' welcome clip. Plays by itself, muted and looping, with no
+ * controls: it starts when scrolled into view and pauses when scrolled away.
+ * Anyone who asked their system for reduced motion sees the poster.
+ */
 function WelcomeVideo({ locale }: { locale: Locale }) {
   const l = DICTS[locale].ladies;
   const ref = useRef<HTMLVideoElement>(null);
-  const [muted, setMuted] = useState(true);
-  const [playing, setPlaying] = useState(false);
-  const [ended, setEnded] = useState(false);
 
   useEffect(() => {
     const video = ref.current;
     if (!video) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Browsers only autoplay muted video; set it here too, not just in markup.
+    video.muted = true;
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          if (!reduce && !video.ended) {
-            video.preload = "auto";
-            video.play().catch(() => {});
-          }
+        if (entry.isIntersecting && !reduce) {
+          video.preload = "auto";
+          video.play().catch(() => {});
         } else if (!video.paused) {
           video.pause();
         }
       },
-      { threshold: 0.6 },
+      { threshold: 0.25 },
     );
     io.observe(video);
     return () => io.disconnect();
   }, []);
-
-  const start = () => {
-    const video = ref.current;
-    if (!video) return;
-    if (video.ended) video.currentTime = 0;
-    setEnded(false);
-    video.play().catch(() => {});
-  };
-
-  const toggleSound = () => {
-    const video = ref.current;
-    if (!video) return;
-    video.muted = !video.muted;
-    setMuted(video.muted);
-    // Turning the sound on after the clip finished means "play it with sound".
-    if (!video.muted && video.ended) start();
-  };
 
   return (
     <figure className="relative aspect-[9/16] w-full overflow-hidden rounded-[2rem] border border-line-strong bg-surface shadow-[0_0_0_1px_rgb(198_239_12/0.12),0_40px_120px_-30px_rgb(198_239_12/0.3)]">
@@ -195,51 +180,13 @@ function WelcomeVideo({ locale }: { locale: Locale }) {
         src="/media/ladies.mp4"
         poster="/media/ladies-start.jpg"
         muted
+        loop
         playsInline
         preload="none"
         aria-label={l.videoLabel}
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-        onEnded={() => {
-          setPlaying(false);
-          setEnded(true);
-        }}
       />
       <div aria-hidden className="neon-line absolute inset-x-8 top-0 h-px" />
       <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-ink/70 to-transparent" />
-
-      {!playing && !ended && (
-        <button
-          type="button"
-          onClick={start}
-          aria-label={l.play}
-          className="absolute inset-0 m-auto grid h-20 w-20 place-items-center rounded-full bg-lime text-ink shadow-[0_0_60px_rgb(198_239_12/0.5)] transition hover:scale-105"
-        >
-          <Play className="h-8 w-8 translate-x-0.5 fill-current" />
-        </button>
-      )}
-
-      <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-2">
-        <button
-          type="button"
-          onClick={toggleSound}
-          aria-label={muted ? l.soundOn : l.soundOff}
-          aria-pressed={!muted}
-          className="grid h-11 w-11 place-items-center rounded-full border border-line-strong bg-ink/60 text-text backdrop-blur-md transition hover:border-lime hover:text-lime"
-        >
-          {muted ? <VolumeX className="h-5 w-5" /> : <Volume2 className="h-5 w-5" />}
-        </button>
-        {ended && (
-          <button
-            type="button"
-            onClick={start}
-            className="inline-flex h-11 items-center gap-2 rounded-full border border-line-strong bg-ink/60 px-4 text-sm font-bold text-text backdrop-blur-md transition hover:border-lime hover:text-lime"
-          >
-            <RotateCcw aria-hidden className="h-4 w-4" />
-            {l.replay}
-          </button>
-        )}
-      </div>
       <figcaption className="sr-only">{l.videoLabel}</figcaption>
     </figure>
   );

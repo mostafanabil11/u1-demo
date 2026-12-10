@@ -29,6 +29,8 @@ export function HeroVideo({
     // Breakpoints where a copy can appear or disappear.
     const queries = ["(min-width: 1024px)", "(min-width: 1280px)"].map((q) => window.matchMedia(q));
     let inView = true;
+    // Browsers only autoplay muted video; set it here too, not just in markup.
+    video.muted = true;
 
     const sync = () => {
       const shown = video.getClientRects().length > 0;

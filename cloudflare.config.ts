@@ -3,7 +3,8 @@ import { bindings, defineConfig, defineWorker } from "cf/config";
 export default defineConfig({
   worker: defineWorker({
     name: "u1-demo",
-    entrypoint: "vinext/server/fetch-handler",
+    // Our own entry: wraps vinext to add byte ranges for video (see worker/index.ts).
+    entrypoint: "./worker/index.ts",
     compatibilityDate: "2026-12-09",
     compatibilityFlags: ["nodejs_compat"],
     assets: {

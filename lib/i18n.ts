@@ -270,10 +270,6 @@ const en = {
     cta: "Book a ladies' visit",
     message: "Hello U1 Gym, I'd like to book a visit to the ladies' section.",
     videoLabel: "A welcome from the U1 ladies' coaching team",
-    soundOn: "Turn sound on",
-    soundOff: "Turn sound off",
-    replay: "Replay",
-    play: "Play the video",
   },
   tour: {
     eyebrow: "Tour",
@@ -562,10 +558,6 @@ const ar: Dict = {
     cta: "احجزي زيارة لقسم السيدات",
     message: "مرحباً U1 Gym، أود حجز زيارة لقسم السيدات.",
     videoLabel: "ترحيب من فريق مدربات U1",
-    soundOn: "تشغيل الصوت",
-    soundOff: "كتم الصوت",
-    replay: "إعادة",
-    play: "تشغيل الفيديو",
   },
   tour: {
     eyebrow: "جولة",
