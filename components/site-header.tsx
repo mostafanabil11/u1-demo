@@ -63,7 +63,7 @@ export function SiteHeader({ locale, page }: { locale: Locale; page: PageKey }) 
     <>
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-lime focus:px-4 focus:py-2 focus:text-ink"
+        className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:start-4 focus-visible:top-4 focus-visible:z-[100] focus-visible:rounded-full focus-visible:bg-lime focus-visible:px-4 focus-visible:py-2 focus-visible:text-ink"
       >
         {t.nav.skip}
       </a>
