@@ -8,9 +8,15 @@ import { NavProgress } from "./nav-progress";
 // element carries the right lang and dir from the very first byte, with no
 // flash of left-to-right Arabic.
 
+// Link previews (WhatsApp, Facebook, X) need an absolute image URL. Without
+// metadataBase, Next falls back to http://localhost:3000 in the build.
+const SITE_URL = "https://u1-demo.mostafa-nabil-arafa01.workers.dev";
+const OG_IMAGE = { url: "/og.jpg", width: 1200, height: 630, alt: "U1 Gym" };
+
 export function rootMetadata(locale: Locale): Metadata {
   const t = DICTS[locale].meta;
   return {
+    metadataBase: new URL(SITE_URL),
     title: t.title,
     description: t.description,
     icons: {
@@ -21,7 +27,7 @@ export function rootMetadata(locale: Locale): Metadata {
     openGraph: {
       title: t.title,
       description: t.description,
-      images: ["/media/stills/neon.webp"],
+      images: [OG_IMAGE],
       locale: locale === "ar" ? "ar_EG" : "en_US",
       type: "website",
     },
@@ -40,7 +46,7 @@ export function pageMetadata(locale: Locale, page: Exclude<PageKey, "home">): Me
     openGraph: {
       title,
       description,
-      images: ["/media/stills/neon.webp"],
+      images: [OG_IMAGE],
       locale: locale === "ar" ? "ar_EG" : "en_US",
       type: "website",
     },
