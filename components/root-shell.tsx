@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "../app/globals.css";
 import { DICTS, pagePath, type Locale, type PageKey } from "@/lib/i18n";
 import { DemoGate, demoGateScript } from "./demo-gate";
+import { NavProgress } from "./nav-progress";
 
 // Each language has its own root layout (app/(en) and app/(ar)) so the <html>
 // element carries the right lang and dir from the very first byte, with no
@@ -56,6 +57,7 @@ export function RootShell({ locale, children }: { locale: Locale; children: Reac
       </head>
       <body>
         {children}
+        <NavProgress locale={locale} />
         <DemoGate />
       </body>
     </html>

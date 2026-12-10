@@ -36,7 +36,7 @@ export function Ladies({ locale, heading = true }: { locale: Locale; heading?: b
     <section id="ladies" className={`relative overflow-hidden ${heading ? "py-24 lg:py-32" : "pb-24 pt-4 lg:pb-32"}`}>
       <div
         aria-hidden
-        className="absolute -start-40 top-1/3 h-96 w-96 rounded-full bg-lime/10 blur-[120px]"
+        className="absolute -start-40 top-1/3 h-96 w-96 glow text-lime/15"
       />
       {/* Phones: heading, video, then details. Desktop: the video fills the
           start column and the heading and details stack beside it. */}

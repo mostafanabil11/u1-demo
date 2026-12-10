@@ -58,7 +58,7 @@ export function DemoGate() {
       <div className="demo-gate-card relative my-auto w-full max-w-[560px] overflow-hidden rounded-[28px] border border-line-strong bg-surface p-7 text-center shadow-2xl sm:p-10">
         <div
           aria-hidden
-          className="pointer-events-none absolute -top-24 left-1/2 h-48 w-80 -translate-x-1/2 rounded-full bg-lime/15 blur-[80px]"
+          className="pointer-events-none absolute -top-24 left-1/2 h-48 w-80 -translate-x-1/2 glow text-lime/20"
         />
 
         <div className="relative">

@@ -141,7 +141,7 @@ function PlanCard({ plan, data, locale }: { plan: StorePlan; data: SiteData; loc
       style={{ animation: "rise 0.6s var(--ease-out-expo) both" }}
     >
       <div aria-hidden className="neon-line absolute inset-x-0 top-0 h-px" />
-      <div aria-hidden className="absolute -end-24 -top-24 h-72 w-72 rounded-full bg-lime/15 blur-[90px]" />
+      <div aria-hidden className="absolute -end-24 -top-24 h-72 w-72 glow text-lime/20" />
 
       <div className="relative flex flex-wrap items-start justify-between gap-4">
         <div>

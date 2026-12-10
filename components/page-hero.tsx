@@ -23,11 +23,11 @@ export function PageHero({
           src={image}
           alt=""
           aria-hidden
-          className="absolute inset-0 -z-20 h-full w-full scale-105 object-cover opacity-40 blur-[2px]"
+          className="absolute inset-0 -z-20 h-full w-full scale-105 object-cover opacity-40"
         />
       )}
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-ink/60 via-ink/80 to-ink" />
-      <div aria-hidden className="absolute -top-40 start-1/4 -z-10 h-80 w-[40rem] rounded-full bg-lime/10 blur-[120px]" />
+      <div aria-hidden className="absolute -top-40 start-1/4 -z-10 h-80 w-[40rem] glow text-lime/15" />
 
       <div className="mx-auto max-w-7xl px-5 sm:px-8" style={{ animation: "rise 0.35s var(--ease-out-expo) both" }}>
         <p className="eyebrow flex items-center gap-3">

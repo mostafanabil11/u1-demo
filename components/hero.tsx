@@ -151,7 +151,7 @@ function DesktopHero({ locale }: { locale: Locale }) {
       {/* Ambient light: the blurred poster. */}
       <div
         aria-hidden
-        className="absolute inset-0 -z-20 scale-125 bg-[url('/media/hero-poster.jpg')] bg-cover bg-center opacity-50 blur-[80px]"
+        className="absolute inset-0 -z-20 scale-125 bg-[url('/media/hero-poster-ambient.jpg')] bg-cover bg-center opacity-50"
       />
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-ink/30 via-ink/60 to-ink" />
 

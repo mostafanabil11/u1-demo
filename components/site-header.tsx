@@ -15,6 +15,13 @@ export function SiteHeader({ locale, page }: { locale: Locale; page: PageKey }) 
   const other: Locale = locale === "en" ? "ar" : "en";
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  // The menu link just tapped stays lit while the menu fades out over the
+  // loading skeleton (see NavProgress).
+  const [pending, setPending] = useState<string | null>(null);
+  const go = (key: PageKey) => () => {
+    if (key !== page) setPending(key);
+    setOpen(false);
+  };
   const toggleRef = useRef<HTMLButtonElement>(null);
 
   const links = (
@@ -61,20 +68,22 @@ export function SiteHeader({ locale, page }: { locale: Locale; page: PageKey }) 
 
   return (
     <>
-      <a
-        href="#main"
-        className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:start-4 focus-visible:top-4 focus-visible:z-[100] focus-visible:rounded-full focus-visible:bg-lime focus-visible:px-4 focus-visible:py-2 focus-visible:text-ink"
-      >
-        {t.nav.skip}
-      </a>
-
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-500 ${
           solid ? "border-b border-line bg-ink/80 backdrop-blur-xl" : "border-b border-transparent bg-transparent"
         }`}
       >
+        {/* Inside the fixed header on purpose: after a page switch the router
+            focuses the first element of the new page that is not fixed, and
+            iPhone Safari would then show this link. */}
+        <a
+          href="#main"
+          className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:start-4 focus-visible:top-4 focus-visible:z-[100] focus-visible:rounded-full focus-visible:bg-lime focus-visible:px-4 focus-visible:py-2 focus-visible:text-ink"
+        >
+          {t.nav.skip}
+        </a>
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-6 px-5 sm:px-8 lg:h-20">
-          <Link href={pagePath(locale)} className="shrink-0" aria-label="U1 Gym" onClick={() => setOpen(false)}>
+          <Link href={pagePath(locale)} className="shrink-0" aria-label="U1 Gym" onClick={go("home")}>
             <Wordmark />
           </Link>
 
@@ -140,7 +149,7 @@ export function SiteHeader({ locale, page }: { locale: Locale; page: PageKey }) 
         role="dialog"
         aria-modal="true"
         aria-label={t.nav.menu}
-        className={`fixed inset-0 z-40 flex flex-col bg-ink/97 pt-16 backdrop-blur-2xl transition-[opacity,visibility] duration-500 lg:hidden ${
+        className={`fixed inset-0 z-40 flex flex-col bg-ink pt-16 transition-[opacity,visibility] duration-300 lg:hidden ${
           open ? "visible opacity-100" : "invisible opacity-0"
         }`}
       >
@@ -160,13 +169,17 @@ export function SiteHeader({ locale, page }: { locale: Locale; page: PageKey }) 
                 <Link
                   href={l.href}
                   aria-current={l.current ? "page" : undefined}
-                  onClick={() => setOpen(false)}
+                  onClick={go(l.key)}
                   className="group flex items-baseline gap-4 border-b border-line py-3.5"
                 >
                   <span className="font-mono text-xs text-lime" dir="ltr">
                     0{i + 1}
                   </span>
-                  <span className={`display text-4xl transition-colors group-hover:text-lime ${l.current ? "text-lime" : "text-text"}`}>
+                  <span
+                    className={`display text-4xl transition-colors group-hover:text-lime ${
+                      l.current || pending === l.key ? "text-lime" : "text-text"
+                    }`}
+                  >
                     {l.label}
                   </span>
                   <ArrowUpRight className="ms-auto h-5 w-5 self-center text-faint transition-colors group-hover:text-lime rtl:-scale-x-100" />
@@ -184,7 +197,7 @@ export function SiteHeader({ locale, page }: { locale: Locale; page: PageKey }) 
           <Link
             href={pagePath(locale, "memberships")}
             className="flex h-12 items-center justify-center rounded-full bg-lime text-base font-bold text-ink"
-            onClick={() => setOpen(false)}
+            onClick={go("memberships")}
           >
             {t.nav.join}
           </Link>

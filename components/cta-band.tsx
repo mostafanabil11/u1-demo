@@ -15,7 +15,7 @@ export function CtaBand({ locale }: { locale: Locale }) {
     <section className="px-5 pb-24 sm:px-8 lg:pb-32">
       <Reveal className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] border border-lime/30 bg-gradient-to-br from-surface-2 via-surface to-ink px-6 py-12 sm:px-12 lg:py-16">
         <div aria-hidden className="neon-line absolute inset-x-0 top-0 h-px" />
-        <div aria-hidden className="absolute -end-24 -top-24 h-72 w-72 rounded-full bg-lime/15 blur-[90px]" />
+        <div aria-hidden className="absolute -end-24 -top-24 h-72 w-72 glow text-lime/20" />
         <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-xl">
             <h2 className="display text-5xl text-text sm:text-6xl">{t.title}</h2>

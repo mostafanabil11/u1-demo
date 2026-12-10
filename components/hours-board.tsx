@@ -17,7 +17,7 @@ export function HoursBoard({ locale }: { locale: Locale }) {
 
   return (
     <section id="hours" className="relative overflow-hidden border-y border-line bg-surface py-24 lg:py-32">
-      <div aria-hidden className="absolute -top-40 start-1/2 h-80 w-[60rem] -translate-x-1/2 rounded-full bg-lime/10 blur-[120px] rtl:translate-x-1/2" />
+      <div aria-hidden className="absolute -top-40 start-1/2 h-80 w-[60rem] -translate-x-1/2 glow text-lime/15 rtl:translate-x-1/2" />
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeading eyebrow={t.hours.eyebrow} title={t.hours.title} body={t.hours.body} />
 
