@@ -145,6 +145,17 @@ body {
   }
 }
 
+/* Demo notice (see DemoGate): hidden once accepted; locks page scroll while it is showing. */
+html[data-demo-ok] .demo-gate {
+  display: none;
+}
+html:not([data-demo-ok]) body:has(.demo-gate) {
+  overflow: hidden;
+}
+.demo-gate-card {
+  animation: rise 0.7s var(--ease-out-expo) both;
+}
+
 /* The marquee runs the other way in Arabic so it still reads from the start. */
 [dir="rtl"] .marquee-track {
   animation-direction: reverse;

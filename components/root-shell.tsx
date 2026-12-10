@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "../app/globals.css";
 import { DICTS, pagePath, type Locale, type PageKey } from "@/lib/i18n";
+import { DemoGate, demoGateScript } from "./demo-gate";
 
 // Each language has its own root layout (app/(en) and app/(ar)) so the <html>
 // element carries the right lang and dir from the very first byte, with no
@@ -47,11 +48,16 @@ export function pageMetadata(locale: Locale, page: Exclude<PageKey, "home">): Me
 
 export function RootShell({ locale, children }: { locale: Locale; children: React.ReactNode }) {
   return (
-    <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}>
+    // suppressHydrationWarning: the demo-gate script may add data-demo-ok to <html> before hydration.
+    <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} suppressHydrationWarning>
       <head>
         <meta name="theme-color" content="#060807" />
+        <script dangerouslySetInnerHTML={{ __html: demoGateScript }} />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <DemoGate />
+      </body>
     </html>
   );
 }
