@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { MapPin, Phone } from "lucide-react";
 import { DICTS, pagePath, type Locale } from "@/lib/i18n";
 import { LogoMark } from "./logo";
@@ -55,9 +56,9 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           <ul className="mt-5 space-y-3">
             {links.map((l) => (
               <li key={l.href}>
-                <a href={l.href} className="text-muted transition-colors hover:text-text">
+                <Link href={l.href} className="text-muted transition-colors hover:text-text">
                   {l.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

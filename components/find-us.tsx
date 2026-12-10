@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowRight, MapPin, Navigation } from "lucide-react";
 import { CONTACT } from "@/lib/data";
@@ -59,13 +60,13 @@ export function FindUs({ locale }: { locale: Locale }) {
                   );
                 })}
               </ul>
-              <a
+              <Link
                 href={pagePath(locale, "visit", "#hours")}
                 className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-lime hover:underline"
               >
                 {f.fullWeek}
                 <ArrowRight className="h-4 w-4 rtl:-scale-x-100" />
-              </a>
+              </Link>
 
               <div className="mt-6 flex gap-3 border-t border-line pt-6">
                 <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-lime" />
@@ -76,12 +77,12 @@ export function FindUs({ locale }: { locale: Locale }) {
               </div>
 
               <div className="mt-6 grid gap-2 sm:grid-cols-2">
-                <a
+                <Link
                   href={pagePath(locale, "visit")}
                   className="flex h-14 items-center justify-center rounded-full bg-lime text-base font-bold text-ink shadow-[0_0_40px_rgb(198_239_12/0.3)] transition hover:bg-lime-soft"
                 >
                   {f.book}
-                </a>
+                </Link>
                 <a
                   href={d.content.maps}
                   className="flex h-14 items-center justify-center gap-2 rounded-full border border-line-strong text-base font-bold text-text transition hover:border-lime hover:text-lime"

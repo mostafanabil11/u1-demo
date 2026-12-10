@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowRight, Sparkles, X } from "lucide-react";
 import { formatEgp } from "@/lib/data";
@@ -61,14 +62,14 @@ export function OfferToast({ locale }: { locale: Locale }) {
             </p>
           )}
           {plan && (
-            <a
+            <Link
               href={pagePath(locale, "memberships", `#plan-${plan.id}`)}
               onClick={close}
               className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-lime hover:underline"
             >
               {t.offer.see}
               <ArrowRight className="h-4 w-4 rtl:-scale-x-100" />
-            </a>
+            </Link>
           )}
         </div>
         <button

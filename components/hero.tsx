@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { ArrowDown } from "lucide-react";
 import { DICTS, pagePath, type Locale } from "@/lib/i18n";
 import { OpenNowPills } from "./open-now";
@@ -88,18 +89,18 @@ function HeroCopy({ locale, compact = false }: { locale: Locale; compact?: boole
         {c.heroBody[locale]}
       </Part>
       <Part soft={compact} as="div" delay={200} className={`flex gap-3 ${compact ? "mt-7 flex-col" : "mt-8 flex-row"}`}>
-        <a
+        <Link
           href={pagePath(locale, "memberships")}
           className="inline-flex h-14 items-center justify-center rounded-full bg-lime px-8 text-base font-bold text-ink shadow-[0_0_40px_rgb(198_239_12/0.35)] transition hover:bg-lime-soft"
         >
           {t.primary}
-        </a>
-        <a
+        </Link>
+        <Link
           href={pagePath(locale, "visit")}
           className="inline-flex h-14 items-center justify-center rounded-full border border-line-strong bg-ink/40 px-8 text-base font-bold text-text backdrop-blur-md transition hover:border-lime hover:text-lime"
         >
           {t.secondary}
-        </a>
+        </Link>
       </Part>
       <Part soft={compact} as="div" delay={250}>
         <OpenNowPills locale={locale} className="mt-7" />
@@ -155,7 +156,7 @@ function DesktopHero({ locale }: { locale: Locale }) {
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-ink/30 via-ink/60 to-ink" />
 
       <div className="mx-auto grid min-h-[max(100svh,760px)] max-w-[110rem] grid-cols-[minmax(0,1fr)_auto] items-center gap-12 px-8 pt-20 xl:px-14">
-        <div style={{ animation: "rise 1s var(--ease-out-expo) both" }}>
+        <div style={{ animation: "rise 0.5s var(--ease-out-expo) both" }}>
           <HeroCopy locale={locale} />
         </div>
 

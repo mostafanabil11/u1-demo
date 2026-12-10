@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Snowflake } from "lucide-react";
 import { formatEgp, PERK_ORDER } from "@/lib/data";
 import { planOffer, savingPercent, useSiteData, visiblePlans } from "@/lib/site-store";
@@ -27,7 +28,7 @@ export function Doors({ locale }: { locale: Locale }) {
         <ul className="mt-12 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
           {DOORS.map((d, i) => (
             <Reveal as="li" key={d.key} delay={i * 80}>
-              <a
+              <Link
                 href={pagePath(locale, d.page, d.hash)}
                 className="group relative block aspect-[3/4] overflow-hidden rounded-3xl border border-line bg-surface lg:aspect-[3/4.4]"
               >
@@ -51,7 +52,7 @@ export function Doors({ locale }: { locale: Locale }) {
                   aria-hidden
                   className="neon-line absolute inset-x-6 top-0 h-px scale-x-0 transition-transform duration-500 group-hover:scale-x-100"
                 />
-              </a>
+              </Link>
             </Reveal>
           ))}
         </ul>
@@ -80,13 +81,13 @@ export function PlansPreview({ locale }: { locale: Locale }) {
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading eyebrow={h.eyebrow} title={h.title} body={h.body} />
           <Reveal>
-            <a
+            <Link
               href={pagePath(locale, "memberships")}
               className="hidden items-center gap-2 rounded-full border border-lime/50 px-5 py-3 text-sm font-bold text-lime transition hover:bg-lime hover:text-ink lg:inline-flex"
             >
               {h.compare}
               <ArrowRight className="h-4 w-4 rtl:-scale-x-100" />
-            </a>
+            </Link>
           </Reveal>
         </div>
 
@@ -101,7 +102,7 @@ export function PlansPreview({ locale }: { locale: Locale }) {
             const featured = i === 1;
             return (
               <Reveal as="li" key={id} delay={i * 90} className="w-[82%] shrink-0 snap-center md:w-auto">
-                <a
+                <Link
                   href={pagePath(locale, "memberships", `#plan-${id}`)}
                   className={`group relative flex h-full flex-col overflow-hidden rounded-3xl border p-6 transition-colors sm:p-8 ${
                     featured ? "border-lime/50 bg-ink" : "border-line bg-ink/60 hover:border-line-strong"
@@ -145,19 +146,19 @@ export function PlansPreview({ locale }: { locale: Locale }) {
                     {h.view}
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1" />
                   </span>
-                </a>
+                </Link>
               </Reveal>
             );
           })}
         </ul>
 
-        <a
+        <Link
           href={pagePath(locale, "memberships")}
           className="mt-6 flex h-14 items-center justify-center gap-2 rounded-full border border-lime/50 text-base font-bold text-lime lg:hidden"
         >
           {h.compare}
           <ArrowRight className="h-4 w-4 rtl:-scale-x-100" />
-        </a>
+        </Link>
       </div>
     </section>
   );

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { DICTS, pagePath, type Locale } from "@/lib/i18n";
 import { WhatsAppIcon } from "./brand-icons";
@@ -21,13 +22,13 @@ export function CtaBand({ locale }: { locale: Locale }) {
             <p className="mt-4 text-muted sm:text-lg">{t.body}</p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
-            <a
+            <Link
               href={pagePath(locale, "visit")}
               className="inline-flex h-14 items-center justify-center gap-2 rounded-full bg-lime px-8 text-base font-bold text-ink shadow-[0_0_40px_rgb(198_239_12/0.3)] transition hover:bg-lime-soft"
             >
               {t.visit}
               <ArrowRight className="h-5 w-5 rtl:-scale-x-100" />
-            </a>
+            </Link>
             <a
               href={waHref(d, t.message)}
               target="_blank"

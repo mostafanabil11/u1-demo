@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Menu, X, Phone, ArrowUpRight } from "lucide-react";
 import { InstagramIcon as Instagram, FacebookIcon as Facebook } from "./brand-icons";
@@ -73,16 +74,16 @@ export function SiteHeader({ locale, page }: { locale: Locale; page: PageKey }) 
         }`}
       >
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-6 px-5 sm:px-8 lg:h-20">
-          <a href={pagePath(locale)} className="shrink-0" aria-label="U1 Gym" onClick={() => setOpen(false)}>
+          <Link href={pagePath(locale)} className="shrink-0" aria-label="U1 Gym" onClick={() => setOpen(false)}>
             <Wordmark />
-          </a>
+          </Link>
 
           {/* Desktop links */}
           <nav aria-label="Main" className="hidden flex-1 justify-center lg:flex">
             <ul className="flex items-center gap-1">
               {links.map((l) => (
                 <li key={l.key}>
-                  <a
+                  <Link
                     href={l.href}
                     aria-current={l.current ? "page" : undefined}
                     className={`group relative rounded-full px-4 py-2 text-[0.85rem] font-semibold tracking-wide transition-colors hover:text-text ${
@@ -96,7 +97,7 @@ export function SiteHeader({ locale, page }: { locale: Locale; page: PageKey }) 
                         l.current ? "scale-x-100" : "scale-x-0"
                       }`}
                     />
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -112,12 +113,12 @@ export function SiteHeader({ locale, page }: { locale: Locale; page: PageKey }) 
             >
               {t.nav.switchTo}
             </a>
-            <a
+            <Link
               href={pagePath(locale, "memberships")}
               className="hidden h-10 items-center rounded-full bg-lime px-5 text-sm font-bold text-ink shadow-[0_0_24px_rgb(198_239_12/0.35)] transition hover:bg-lime-soft sm:inline-flex"
             >
               {t.nav.join}
-            </a>
+            </Link>
             <button
               ref={toggleRef}
               type="button"
@@ -156,7 +157,7 @@ export function SiteHeader({ locale, page }: { locale: Locale; page: PageKey }) 
                   transform: open ? "none" : "translateY(16px)",
                 }}
               >
-                <a
+                <Link
                   href={l.href}
                   aria-current={l.current ? "page" : undefined}
                   onClick={() => setOpen(false)}
@@ -169,7 +170,7 @@ export function SiteHeader({ locale, page }: { locale: Locale; page: PageKey }) 
                     {l.label}
                   </span>
                   <ArrowUpRight className="ms-auto h-5 w-5 self-center text-faint transition-colors group-hover:text-lime rtl:-scale-x-100" />
-                </a>
+                </Link>
               </li>
             ))}
           </ol>
@@ -180,13 +181,13 @@ export function SiteHeader({ locale, page }: { locale: Locale; page: PageKey }) 
         </nav>
 
         <div className="grid gap-3 border-t border-line px-6 py-5">
-          <a
+          <Link
             href={pagePath(locale, "memberships")}
             className="flex h-12 items-center justify-center rounded-full bg-lime text-base font-bold text-ink"
             onClick={() => setOpen(false)}
           >
             {t.nav.join}
-          </a>
+          </Link>
           <div className="flex items-center justify-between text-sm text-muted">
             <a href={telHref(d)} className="inline-flex items-center gap-2" dir="ltr">
               <Phone className="h-4 w-4 text-lime" /> {d.content.phone}

@@ -29,7 +29,7 @@ export function PageHero({
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-ink/60 via-ink/80 to-ink" />
       <div aria-hidden className="absolute -top-40 start-1/4 -z-10 h-80 w-[40rem] rounded-full bg-lime/10 blur-[120px]" />
 
-      <div className="mx-auto max-w-7xl px-5 sm:px-8" style={{ animation: "rise 0.9s var(--ease-out-expo) both" }}>
+      <div className="mx-auto max-w-7xl px-5 sm:px-8" style={{ animation: "rise 0.35s var(--ease-out-expo) both" }}>
         <p className="eyebrow flex items-center gap-3">
           <span aria-hidden className="neon-line h-0.5 w-8" />
           {eyebrow}
