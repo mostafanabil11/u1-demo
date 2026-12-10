@@ -100,6 +100,23 @@ const EVENT = "u1-site-data";
 let cachedRaw: string | null | undefined;
 let cached: SiteData = DEFAULT_DATA;
 
+// Content saved from the admin before the contact switch still holds the gym's
+// own number; point it at the current default so no demo message reaches U1.
+const GYM_DIGITS = "201066685878";
+function withoutGymNumber(data: SiteData): SiteData {
+  const c = data.content;
+  const isGym = (v: string) => v.replace(/\D/g, "").replace(/^0/, "20") === GYM_DIGITS;
+  if (!isGym(c.whatsapp) && !isGym(c.phone)) return data;
+  return {
+    ...data,
+    content: {
+      ...c,
+      whatsapp: isGym(c.whatsapp) ? CONTACT.whatsapp : c.whatsapp,
+      phone: isGym(c.phone) ? CONTACT.phoneDisplay : c.phone,
+    },
+  };
+}
+
 function read(): SiteData {
   let raw: string | null = null;
   try {
@@ -110,7 +127,7 @@ function read(): SiteData {
   if (raw === cachedRaw) return cached;
   cachedRaw = raw;
   try {
-    cached = raw ? { ...DEFAULT_DATA, ...(JSON.parse(raw) as Partial<SiteData>) } : DEFAULT_DATA;
+    cached = raw ? withoutGymNumber({ ...DEFAULT_DATA, ...(JSON.parse(raw) as Partial<SiteData>) }) : DEFAULT_DATA;
   } catch {
     cached = DEFAULT_DATA;
   }
