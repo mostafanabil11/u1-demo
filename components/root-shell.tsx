@@ -1,0 +1,57 @@
+import type { Metadata } from "next";
+import "../app/globals.css";
+import { DICTS, pagePath, type Locale, type PageKey } from "@/lib/i18n";
+
+// Each language has its own root layout (app/(en) and app/(ar)) so the <html>
+// element carries the right lang and dir from the very first byte, with no
+// flash of left-to-right Arabic.
+
+export function rootMetadata(locale: Locale): Metadata {
+  const t = DICTS[locale].meta;
+  return {
+    title: t.title,
+    description: t.description,
+    icons: {
+      icon: [{ url: "/icon.svg", type: "image/svg+xml" }, { url: "/favicon-32.png", sizes: "32x32" }],
+      apple: "/apple-touch-icon.png",
+    },
+    alternates: { languages: { en: "/", ar: "/ar" } },
+    openGraph: {
+      title: t.title,
+      description: t.description,
+      images: ["/media/stills/neon.webp"],
+      locale: locale === "ar" ? "ar_EG" : "en_US",
+      type: "website",
+    },
+  };
+}
+
+/** Metadata for an inner page. Next merges it over the layout's (icons and the rest stay). */
+export function pageMetadata(locale: Locale, page: Exclude<PageKey, "home">): Metadata {
+  const m = DICTS[locale].meta;
+  const title = m.pageTitle(m.pages[page].title);
+  const description = m.pages[page].description;
+  return {
+    title,
+    description,
+    alternates: { languages: { en: pagePath("en", page), ar: pagePath("ar", page) } },
+    openGraph: {
+      title,
+      description,
+      images: ["/media/stills/neon.webp"],
+      locale: locale === "ar" ? "ar_EG" : "en_US",
+      type: "website",
+    },
+  };
+}
+
+export function RootShell({ locale, children }: { locale: Locale; children: React.ReactNode }) {
+  return (
+    <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}>
+      <head>
+        <meta name="theme-color" content="#060807" />
+      </head>
+      <body>{children}</body>
+    </html>
+  );
+}
