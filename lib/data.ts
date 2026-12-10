@@ -1,10 +1,12 @@
 // U1 Gym's real offer, taken from u1gym.vercel.app (December 2026).
 // All prices are whole Egyptian pounds.
 
+// Phone and WhatsApp point to the site builder for now, not the gym, so demo
+// visitors cannot message U1 by mistake. The gym's number is +20 10 6668 5878.
 export const CONTACT = {
-  phoneDisplay: "+20 10 6668 5878",
-  phoneTel: "+201066685878",
-  whatsapp: "201066685878",
+  phoneDisplay: "+20 10 2059 8691",
+  phoneTel: "+201020598691",
+  whatsapp: "201020598691",
   instagram: "https://www.instagram.com/u1gymeg",
   facebook: "https://www.facebook.com/U1GymEG",
   tiktok: "https://www.tiktok.com/@u1gym",

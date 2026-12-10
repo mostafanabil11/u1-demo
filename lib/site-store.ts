@@ -45,9 +45,9 @@ export interface SiteContent {
   heroLine2: Bilingual;
   heroBody: Bilingual;
   address: Bilingual;
-  /** As shown, e.g. "+20 10 6668 5878". */
+  /** As shown, e.g. "+20 10 2059 8691". */
   phone: string;
-  /** International digits only, e.g. "201066685878". */
+  /** International digits only, e.g. "201020598691". */
   whatsapp: string;
   instagram: string;
   facebook: string;
